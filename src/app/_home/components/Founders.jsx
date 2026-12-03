@@ -27,7 +27,7 @@ export default function Founders() {
                 {founder.photo ? (
                   <img
                     src={founder.photo}
-                    alt=""
+                    alt={founder.latin ? `${founder.name} (${founder.latin})` : founder.name}
                     className="w-full h-full object-cover"
                     style={{ objectPosition: founder.photoPos || "50% 20%" }}
                   />
@@ -38,6 +38,9 @@ export default function Founders() {
               <p className="font-extrabold text-[#0c4a6e] text-base sm:text-lg font-[family-name:var(--font-display)]">
                 {founder.name}
               </p>
+              {founder.latin && (
+                <p className="text-xs sm:text-sm text-[#0c4a6e]/60 mt-0.5">{founder.latin}</p>
+              )}
             </div>
           ))}
         </div>

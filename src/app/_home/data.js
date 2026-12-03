@@ -61,12 +61,13 @@ export const FAQS = [
 
 // Add `photo` (a file in public/) to show a founder's picture instead of the sheep.
 // Optional `photoPos` moves the photo inside the circle (default "50% 20%"; smaller 2nd number = photo sits lower).
+// `latin` is the full name in Latin letters, shown small under the Mongolian name so Google can match name searches.
 export const FOUNDERS = [
-  { name: "Н. Одбаяр", photo: "/images/founders/odbayar.jpg", photoPos: "50% 8%" },
-  { name: "С. Төгөлдөр", photo: "/images/founders/tuguldur.jpg", photoPos: "50% 50%" },
-  { name: "Ч. Мичид-Эрдэнэ", photo: "/images/founders/michid.jpg" },
-  { name: "Г. Ундрам", photo: "/images/founders/undram.jpg" },
-  { name: "Ч. Өсөх-Ирээдүй", photo: "/images/founders/usukh-ireedui.jpg", photoPos: "50% 30%" },
+  { name: "Н. Одбаяр", latin: "Odbayar Nyambayar", photo: "/images/founders/odbayar.jpg", photoPos: "50% 8%" },
+  { name: "С. Төгөлдөр", latin: "Tuguldur S.", photo: "/images/founders/tuguldur.jpg", photoPos: "50% 50%" },
+  { name: "Ч. Мичид-Эрдэнэ", latin: "Michid-Erdene Ch.", photo: "/images/founders/michid.jpg" },
+  { name: "Г. Ундрам", latin: "Undram G.", photo: "/images/founders/undram.jpg" },
+  { name: "Ч. Өсөх-Ирээдүй", latin: "Usukh-Ireedui Ch.", photo: "/images/founders/usukh-ireedui.jpg", photoPos: "50% 30%" },
 ];
 
 export const AVATAR_BG = ["#38BDF8", "#0284C7", "#0ea5e9", "#7dd3fc", "#0369a1"];

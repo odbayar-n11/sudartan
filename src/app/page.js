@@ -24,13 +24,12 @@ export default function Home() {
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  // Prevent flicker before redirecting logged-in users
-  if (checkingAuth) return null;
-
+  // While the login check runs, keep the page in the HTML (so search engines can read it)
+  // but invisible, so logged-in users don't see a flicker before the redirect.
   return (
     <main
       className={`${fontVariables} min-h-screen bg-[#FDFCFC] text-[#0f172a] overflow-x-hidden`}
-      style={{ fontFamily: "var(--font-body)" }}
+      style={{ fontFamily: "var(--font-body)", visibility: checkingAuth ? "hidden" : undefined }}
     >
       <style jsx global>{`
         html {

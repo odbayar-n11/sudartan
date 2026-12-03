@@ -11,9 +11,59 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+import { FOUNDERS } from "./_home/data";
+
+const SITE_URL = "https://sudartan.com";
+const DESCRIPTION =
+  "Судартан — Монгол хэл бичгийн элсэлтийн шалгалтад бэлдэх онлайн талбар. Үүсгэн байгуулагч: Odbayar Nyambayar (Н. Одбаяр).";
+
 export const metadata = {
-  title: "Судартан",
-  description: "Хэл бичгийн элсэлтийн шалгалтад бэлдэх талбар",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Судартан (Sudartan)", template: "%s | Судартан" },
+  description: DESCRIPTION,
+  applicationName: "Судартан",
+  authors: FOUNDERS.map((f) => ({ name: f.latin })),
+  creator: "Odbayar Nyambayar",
+  keywords: ["Судартан", "Sudartan", "Odbayar Nyambayar", "Одбаяр", "монгол хэл", "элсэлтийн шалгалт", "ЭЕШ"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Судартан",
+    title: "Судартан (Sudartan)",
+    description: DESCRIPTION,
+    locale: "mn_MN",
+  },
+};
+
+// Structured data: tells Google who founded Sudartan, so name searches can lead here.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Судартан",
+      alternateName: "Sudartan",
+      inLanguage: "mn",
+    },
+    {
+      "@type": "EducationalOrganization",
+      "@id": `${SITE_URL}/#org`,
+      name: "Судартан",
+      alternateName: "Sudartan",
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.png`,
+      email: "info@sudartan.mn",
+      founder: FOUNDERS.map((f) => ({
+        "@type": "Person",
+        name: f.latin,
+        alternateName: f.name,
+        image: `${SITE_URL}${f.photo}`,
+      })),
+    },
+  ],
 };
 
 // viewportFit "cover" lets env(safe-area-inset-bottom) work on iPhone,
@@ -32,6 +82,10 @@ export default function RootLayout({ children }) {
       className={`light ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-slate-900 light">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         {children}
       </body>
     </html>

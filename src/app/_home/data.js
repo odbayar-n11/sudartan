@@ -65,8 +65,8 @@ export const FAQS = [
 export const FOUNDERS = [
   { name: "Н. Одбаяр", latin: "Odbayar Nyambayar", photo: "/images/founders/odbayar.jpg", photoPos: "50% 8%" },
   { name: "С. Төгөлдөр", latin: "Tuguldur S.", photo: "/images/founders/tuguldur.jpg", photoPos: "50% 50%" },
-  { name: "Ч. Мичид-Эрдэнэ", latin: "Michid-Erdene Ch.", photo: "/images/founders/michid.jpg" },
-  { name: "Г. Ундрам", latin: "Undram G.", photo: "/images/founders/undram.jpg" },
+  { name: "Ч. Мичид-Эрдэнэ", latin: "Michid-Erdene Chadraabal", photo: "/images/founders/michid.jpg" },
+  { name: "Г. Ундрам", latin: "Undram Ganzorig", photo: "/images/founders/undram.jpg" },
   { name: "Ч. Өсөх-Ирээдүй", latin: "Usukh-Ireedui Ch.", photo: "/images/founders/usukh-ireedui.jpg", photoPos: "50% 30%" },
 ];
 

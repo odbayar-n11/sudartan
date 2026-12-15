@@ -11,8 +11,9 @@
 :root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
 
 /* Hidden until revealed */
-[data-reveal]:not([data-reveal="stagger"]):not([data-reveal="words"]):not(.is-in),
-[data-reveal="stagger"]:not(.is-in) > * { opacity: 0; }
+[data-reveal]:not([data-reveal="stagger"]):not([data-reveal="words"]):not([data-reveal="chat"]):not(.is-in),
+[data-reveal="stagger"]:not(.is-in) > *,
+[data-reveal="chat"]:not(.is-in) > * { opacity: 0; }
 
 .is-in[data-reveal="up"]    { animation: rv-up 0.9s var(--ease-out) both; }
 .is-in[data-reveal="left"]  { animation: rv-left 0.9s var(--ease-out) both; }
@@ -38,10 +39,14 @@
 /* Back cloud layer drifts gently everywhere */
 .clouds-back { animation: cloud-drift 9s ease-in-out infinite alternate; }
 
-.faq-answer { animation: answer-in 0.35s var(--ease-out) both; }
+/* FAQ chat: messages pop in one after another */
+@keyframes chat-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+.is-in[data-reveal="chat"] > .chat-msg { animation: chat-in 0.5s var(--ease-out) both; animation-delay: calc(0.3s + var(--i) * 0.35s); }
+.chat-msg.self-end { transform-origin: bottom right; }
+.chat-msg.self-start { transform-origin: bottom left; }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal], [data-reveal] > *, .clouds-back, .faq-answer,
+  [data-reveal], [data-reveal] > *, .clouds-back,
   [data-reveal="words"] .w {
     animation: none !important;
     opacity: 1 !important;

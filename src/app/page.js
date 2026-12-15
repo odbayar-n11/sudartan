@@ -28,8 +28,8 @@ export default function Home() {
   // but invisible, so logged-in users don't see a flicker before the redirect.
   return (
     <main
-      className={`${fontVariables} min-h-screen bg-[#FDFCFC] text-[#0f172a] overflow-x-hidden`}
-      style={{ fontFamily: "var(--font-body)", visibility: checkingAuth ? "hidden" : undefined }}
+      className={`${fontVariables} min-h-screen bg-white text-[#1e2a3b] overflow-x-hidden antialiased`}
+      style={{ fontFamily: "var(--font-display)", visibility: checkingAuth ? "hidden" : undefined }}
     >
       <style jsx global>{`
         html {

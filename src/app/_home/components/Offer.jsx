@@ -1,7 +1,5 @@
-import { OFFERS } from "../data";
-import { H2, SECTION_OFFSET } from "../styles";
-import Clouds, { CLOUD_H } from "./Clouds";
-import Words from "./Words";
+import { OFFERS, PASTELS } from "../data";
+import { CONTAINER, EYEBROW, H2, LEAD, SECTION_OFFSET } from "../styles";
 
 // One sheep picture per service (public/images/sheep/)
 const SHEEP_ICONS = {
@@ -13,44 +11,37 @@ const SHEEP_ICONS = {
 
 export default function Offer() {
   return (
-    <section id="offer" className={`relative bg-[#e0f2fe] overflow-hidden ${SECTION_OFFSET}`}>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,#38bdf8_0%,transparent_55%)] opacity-70" />
-      <Clouds className="absolute top-0 inset-x-0 -mt-px" fill="#FDFCFC" flip/>
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-6" style={{ paddingTop: `calc(${CLOUD_H} + 2rem)`, paddingBottom: `calc(${CLOUD_H} + 2rem)` }}>
-        <div className="mb-8 sm:mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 lg:gap-10">
-          <h2 data-reveal="words" className={`${H2} lg:text-6xl text-white drop-shadow-sm`}>
-            <Words text="Бидний үйлчилгээ" />
-          </h2>
-          <p data-reveal="right" className="text-[#ffffff] leading-relaxed drop-shadow-sm max-w-md lg:max-w-sm lg:text-right">
+    <section id="offer" className={`bg-[#f8fafc] ${SECTION_OFFSET}`}>
+      <div className={`${CONTAINER} py-14 sm:py-28`}>
+        <div data-reveal="up" className="text-center max-w-2xl mx-auto">
+          <p className={EYEBROW}>Үйлчилгээ</p>
+          <h2 className={`${H2} mt-4`}>Бидний үйлчилгээ</h2>
+          <p className={`${LEAD} mt-5`}>
             Дөрвөн үндсэн чиглэлээр эх хэлнийхээ мэдлэгийг системтэйгээр дээшлүүлэрэй.
           </p>
         </div>
 
-        <div data-reveal="stagger" className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {OFFERS.map((offer) => (
-            <div
-              key={offer.title}
-              className="group rounded-[24px] sm:rounded-[30px] bg-[#ffffff] backdrop-blur-md border border-white/20 p-5 sm:p-6 hover:border-white/60 hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 flex sm:block gap-4 items-start"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={SHEEP_ICONS[offer.icon]}
-                alt=""
-                className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full object-cover bg-[#ecebea] ring-4 ring-[#e0f2fe] sm:mb-5 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
-              />
-              <div>
-                <h3 className="font-extrabold text-[#0a5600] text-lg sm:text-xl mb-1 sm:mb-2 font-[family-name:var(--font-display)]">
-                  {offer.title}
-                </h3>
-                <p className="text-[#000000] text-sm leading-relaxed">
-                  {offer.desc}
-                </p>
+        <div data-reveal="stagger" className="mt-8 sm:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {OFFERS.map((offer, i) => {
+            const c = PASTELS[i % PASTELS.length];
+            return (
+              <div
+                key={offer.title}
+                className="group relative rounded-[24px] border p-5 sm:p-7 flex flex-row sm:flex-col gap-4 sm:gap-0 transition-transform duration-300 hover:-translate-y-1"
+                style={{ background: c.bg, borderColor: c.border }}
+              >
+                <span className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white shadow-sm overflow-hidden flex items-center justify-center">
+                  <img src={SHEEP_ICONS[offer.icon]} alt="" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                </span>
+                <div className="flex-1 flex flex-col">
+                  <h3 className="sm:mt-6 text-[17px] sm:text-[19px] font-extrabold tracking-[-0.02em] text-[#1e2a3b]">{offer.title}</h3>
+                <p className="mt-1.5 sm:mt-2.5 text-[14px] leading-relaxed text-[#6b7280] flex-1">{offer.desc}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
-      <Clouds back="#bae6fd" className="absolute bottom-0 inset-x-0 -mb-px" fill="#FDFCFC"/>
     </section>
   );
 }

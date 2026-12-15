@@ -1,15 +1,12 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Site-wide font (same as the homepage), with Cyrillic letters for Mongolian
+const manrope = Manrope({
+  subsets: ["cyrillic", "cyrillic-ext", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sans-site",
 });
 
 import { FOUNDERS } from "./_home/data";
@@ -80,7 +77,7 @@ export default function RootLayout({ children }) {
     <html
       lang="mn"
       style={{ colorScheme: "light" }}
-      className={`light ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`light ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-slate-900 light">
         <script

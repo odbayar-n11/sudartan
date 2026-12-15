@@ -4,16 +4,16 @@ import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Nunito } from 'next/font/google'
+import { Manrope } from 'next/font/google'
 
-const display = Nunito({
-  subsets: ['cyrillic', 'latin'],
-  weight: ['700', '800', '900'],
+const display = Manrope({
+  subsets: ['cyrillic', 'cyrillic-ext', 'latin'],
+  weight: ['700', '800'],
   variable: '--font-display',
 })
 
-const body = Nunito({
-  subsets: ['cyrillic', 'latin'],
+const body = Manrope({
+  subsets: ['cyrillic', 'cyrillic-ext', 'latin'],
   weight: ['400', '600', '700'],
   variable: '--font-body',
 })

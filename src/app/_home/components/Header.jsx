@@ -1,104 +1,92 @@
 import Link from "next/link";
 import { NAV_ORDER } from "../data";
 
+// White top bar: logo on the left, section links and the two account buttons on the right.
 export default function Header({ menuOpen, setMenuOpen, onNavClick }) {
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 w-full bg-white/20 backdrop-blur-md transition-all duration-300 pt-[env(safe-area-inset-top)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <nav className="relative flex flex-col lg:flex-row items-center justify-between lg:gap-8 py-3 lg:py-4 text-sm">
-            <div className="flex items-center justify-between w-full lg:w-auto">
-              <a
-                href="#home"
-                onClick={(e) => onNavClick(e, "#home")}
-                className="flex items-center gap-2.5 shrink-0 bg-white/80 backdrop-blur-md px-4 py-2 rounded-full shadow-md border border-white/60"
-              >
-                <img src="/images/logo.png" className="w-8 h-8 object-contain" alt="Sudartan Logo" />
-                <span className="font-extrabold text-[#0284c7] font-[family-name:var(--font-display)] tracking-wide leading-none">
-                  СУДАРТАН
-                </span>
-              </a>
+      <header className="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#eef0f3] pt-[env(safe-area-inset-top)]">
+        <nav className="max-w-6xl mx-auto px-5 sm:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-6">
+          <a href="#home" onClick={(e) => onNavClick(e, "#home")} className="flex items-center gap-2.5 shrink-0">
+            <img src="/images/logo.png" className="w-10 h-10 object-contain" alt="Sudartan Logo" />
+            <span className="flex flex-col leading-none">
+              <span className="text-[19px] font-extrabold tracking-[-0.03em] text-[#0284c7]">Судартан</span>
+              <span className="mt-1 text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#94a3b8]">Хэл бичгийн талбар</span>
+            </span>
+          </a>
 
-              <button
-                aria-label="Цэс"
-                aria-expanded={menuOpen}
-                aria-controls="mobile-menu"
-                className="lg:hidden w-11 h-11 flex items-center justify-center text-2xl text-[#0284c7] bg-white/80 rounded-full shadow-md"
-                onClick={() => setMenuOpen(!menuOpen)}
-              >
-                {menuOpen ? "✕" : "☰"}
-              </button>
-            </div>
-
-            {/* DESKTOP NAV — only on large screens, where it has room to sit between logo and buttons */}
-            <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-6 xl:gap-8 bg-white/85 backdrop-blur-md px-6 py-2.5 rounded-full border border-white/80 shadow-md whitespace-nowrap">
+          {/* Desktop links + buttons */}
+          <div className="hidden lg:flex items-center gap-8">
+            <div className="flex items-center gap-7 text-[14px]">
               {NAV_ORDER.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={(e) => onNavClick(e, link.href)}
-                  className={`relative pb-0.5 transition-colors duration-300 ease-out ${
-                    link.active
-                      ? "text-[#0284c7] font-bold"
-                      : "text-[#334155] font-semibold hover:text-[#0284c7]"
-                  }`}
+                  className="font-semibold text-[#334155] hover:text-[#0284c7] transition-colors"
                 >
                   {link.label}
                 </a>
               ))}
             </div>
-
-            {/* AUTH BUTTONS (desktop) */}
-            <div className="hidden lg:flex items-center gap-3 xl:gap-4 min-h-[44px]">
-              <Link className="inline-flex items-center justify-center px-5 xl:px-6 py-2.5 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-extrabold transition-colors duration-300 shrink-0 shadow-lg" href="/signup">
-                Бүртгүүлэх
-              </Link>
-
-              <Link className="inline-flex items-center justify-center px-5 xl:px-6 py-2.5 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-extrabold transition-colors duration-300 shrink-0 shadow-lg" href="/signin">
+            <div className="flex items-center gap-2.5">
+              <Link
+                href="/signin"
+                className="px-5 py-2.5 rounded-full border border-[#e5e7eb] text-[14px] font-bold text-[#1e2a3b] hover:border-[#0284c7] hover:text-[#0284c7] transition-colors"
+              >
                 Нэвтрэх
               </Link>
-            </div>
-
-            {/* MOBILE MENU */}
-            {menuOpen && (
-              <div
-                id="mobile-menu"
-                className="w-full lg:hidden rounded-[30px] bg-[#0284c7] p-4 mt-3 flex flex-col gap-1 border border-[#7dd3fc]/40 shadow-lg max-h-[calc(100svh-6rem)] overflow-y-auto"
+              <Link
+                href="/signup"
+                className="px-5 py-2.5 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-[14px] font-bold text-white shadow-[0_8px_20px_-8px_rgba(2,132,199,0.7)] transition-colors"
               >
-                {NAV_ORDER.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => onNavClick(e, link.href)}
-                    className={`px-4 py-3 rounded-2xl text-base transition-colors duration-300 ${
-                      link.active
-                        ? "text-white font-bold bg-[#0369a1]"
-                        : "text-[#e0f2fe] font-semibold hover:bg-[#0369a1]"
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <Link
-                    onClick={() => setMenuOpen(false)}
-                    className="py-3 rounded-full bg-white/15 border border-white/50 text-white font-extrabold text-center"
-                    href="/signup"
-                  >
-                    Бүртгүүлэх
-                  </Link>
-                  <Link
-                    onClick={() => setMenuOpen(false)}
-                    className="py-3 rounded-full bg-white text-[#0284c7] font-extrabold text-center"
-                    href="/signin"
-                  >
-                    Нэвтрэх
-                  </Link>
-                </div>
-              </div>
-            )}
-          </nav>
-        </div>
+                Бүртгүүлэх
+              </Link>
+            </div>
+          </div>
+
+          <button
+            aria-label="Цэс"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="lg:hidden w-11 h-11 -mr-1 flex items-center justify-center rounded-full border border-[#e5e7eb] text-xl text-[#1e2a3b]"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
+        </nav>
+
+        {/* Mobile menu */}
+        {menuOpen && (
+          <div id="mobile-menu" className="lg:hidden border-t border-[#eef0f3] bg-white px-5 pb-5 pt-2 max-h-[calc(100svh-4rem)] overflow-y-auto">
+            {NAV_ORDER.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => onNavClick(e, link.href)}
+                className="block py-3.5 border-b border-[#f1f5f9] text-base font-semibold text-[#1e2a3b]"
+              >
+                {link.label}
+              </a>
+            ))}
+            <div className="mt-4 grid grid-cols-2 gap-2.5">
+              <Link
+                onClick={() => setMenuOpen(false)}
+                href="/signin"
+                className="py-3 rounded-full border border-[#e5e7eb] text-center font-bold text-[#1e2a3b]"
+              >
+                Нэвтрэх
+              </Link>
+              <Link
+                onClick={() => setMenuOpen(false)}
+                href="/signup"
+                className="py-3 rounded-full bg-[#0284c7] text-center font-bold text-white"
+              >
+                Бүртгүүлэх
+              </Link>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Tap-outside backdrop for the mobile menu */}

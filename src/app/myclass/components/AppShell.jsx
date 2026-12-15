@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, Fragment } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Manrope, Nunito } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { PenLine, LogOut, ChevronUp, MoreHorizontal } from "lucide-react";
 import { mainNav } from "../data/nav";
 import { supabase } from "../../../lib/supabase";
@@ -11,15 +11,10 @@ import "../dashboard/dashboard.css";
 import "./mobile-nav.css"; // must stay AFTER dashboard.css
 
 const manrope = Manrope({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
   weight: ["500", "600", "700", "800"],
 });
 
-// Same font as the homepage header logo
-const nunito = Nunito({
-  subsets: ["latin", "cyrillic"],
-  weight: ["800"],
-});
 
 // Phone tab bar: first 4 items are tabs, the rest go under "Бусад" (More)
 const TAB_COUNT = 4;
@@ -184,7 +179,7 @@ export default function AppShell({ userName = "", children }) {
         {/* Plain div instead of a link, so clicking it does nothing */}
         <div className="logo">
           <img src="/images/logo.png" alt="" width="32" height="32" />
-          <span className={nunito.className}>СУДАРТАН</span>
+          <span className={manrope.className}>СУДАРТАН</span>
         </div>
 
         <nav aria-label="Үндсэн цэс">

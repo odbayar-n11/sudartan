@@ -41,7 +41,7 @@ export default function Hero({ children }) {
           </div>
         </div>
 
-        <h1 className="hero-title font-[family-name:var(--font-condensed)] font-bold uppercase text-white text-center leading-none tracking-[-0.01em] select-none">
+        <h1 className="hero-title font-[family-name:var(--font-condensed)] font-bold uppercase text-white text-center leading-none tracking-[-0.01em] select-none pointer-events-none">
           Судартан
         </h1>
         </div>

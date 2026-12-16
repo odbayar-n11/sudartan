@@ -4,19 +4,6 @@ import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Manrope } from 'next/font/google'
-
-const display = Manrope({
-  subsets: ['cyrillic', 'cyrillic-ext', 'latin'],
-  weight: ['700', '800'],
-  variable: '--font-display',
-})
-
-const body = Manrope({
-  subsets: ['cyrillic', 'cyrillic-ext', 'latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-body',
-})
 
 export default function SignIn() {
   const [email, setEmail] = useState('')
@@ -57,8 +44,8 @@ export default function SignIn() {
 
   return (
     <div
-      className={`${display.variable} ${body.variable} min-h-screen flex items-center justify-center bg-[#FDFCFC] px-4`}
-      style={{ fontFamily: 'var(--font-body)' }}
+      className={`min-h-screen flex items-center justify-center bg-[#FDFCFC] px-4`}
+      style={{ fontFamily: 'var(--font-sans-site)' }}
     >
       <div className="w-full max-w-md">
         {/* Logo / Brand */}
@@ -70,7 +57,7 @@ export default function SignIn() {
           />
           <span
             className="font-extrabold text-2xl text-[#0284c7] tracking-wide"
-            style={{ fontFamily: 'var(--font-display)' }}
+            style={{ fontFamily: 'var(--font-sans-site)' }}
           >
             СУДАРТАН
           </span>
@@ -84,7 +71,7 @@ export default function SignIn() {
           <div className="text-center mb-2">
             <h2
               className="text-2xl sm:text-3xl font-extrabold text-[#0f172a]"
-              style={{ fontFamily: 'var(--font-display)' }}
+              style={{ fontFamily: 'var(--font-sans-site)' }}
             >
               Нэвтрэх
             </h2>

@@ -1,4 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
+import ContactForm from "./ContactForm";
 import { CONTAINER, EYEBROW, H2, LEAD, SECTION_OFFSET } from "../styles";
 
 const ROWS = [
@@ -7,9 +8,6 @@ const ROWS = [
   { icon: MapPin, text: "Сүхбаатар дүүрэг, Улаанбаатар хот" },
 ];
 
-// text-base on inputs stops iPhones from zooming in when a field is tapped
-const INPUT =
-  "w-full px-4 py-3.5 text-base rounded-xl border border-[#e5e7eb] bg-[#f8fafc] text-[#1e2a3b] placeholder:text-[#9ca3af] outline-none focus:border-[#0284c7] focus:bg-white transition-colors";
 
 export default function Contact() {
   return (
@@ -41,26 +39,9 @@ export default function Contact() {
           </div>
         </div>
 
-        <form data-reveal="up" className="rounded-[28px] bg-white border border-[#eef0f3] p-6 sm:p-9 shadow-[0_30px_60px_-36px_rgba(15,23,42,0.3)] space-y-5">
-          <div>
-            <label htmlFor="contact-name" className="block text-[13px] font-bold text-[#334155] mb-2">Нэр</label>
-            <input id="contact-name" type="text" autoComplete="name" placeholder="Таны нэр" className={INPUT} />
-          </div>
-          <div>
-            <label htmlFor="contact-email" className="block text-[13px] font-bold text-[#334155] mb-2">И-мэйл</label>
-            <input id="contact-email" type="email" inputMode="email" autoComplete="email" placeholder="tanii@imeil.mn" className={INPUT} />
-          </div>
-          <div>
-            <label htmlFor="contact-message" className="block text-[13px] font-bold text-[#334155] mb-2">Зурвас</label>
-            <textarea id="contact-message" rows={4} placeholder="Бидэнд юу хэлэхийг хүсэж байна вэ?" className={`${INPUT} resize-none`} />
-          </div>
-          <button
-            type="submit"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white text-[15px] font-bold shadow-[0_10px_22px_-10px_rgba(2,132,199,0.8)] transition-colors"
-          >
-            Илгээх <span aria-hidden>↗</span>
-          </button>
-        </form>
+        <div data-reveal="up">
+          <ContactForm />
+        </div>
       </div>
     </section>
   );
